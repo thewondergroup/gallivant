@@ -216,6 +216,11 @@
 .gved .pv select{font:inherit;font-size:14px;padding:6px 8px;border-radius:6px;border:0;color:#2E2D27;background:#fff}
 @media (max-width:560px){.gved .pv{top:80px;padding:8px 10px;gap:6px}.gved .pv b{display:none}}
 @media (prefers-reduced-motion:reduce){.gved *{animation:none!important;transition:none!important}}
+
+/* 29 Nov: no "Open me!" tag; an opened door swings away and disappears */
+.gved .door .leaf .tag{display:none!important}
+.gved .door.open .leaf,.gved .door.past .leaf{opacity:0;visibility:hidden;box-shadow:none;transition:transform 1s cubic-bezier(.3,.7,.15,1),opacity .5s ease .5s,visibility 0s linear 1s}
+.gved .door.past .leaf{transition:none}
 </style>
 <div class="gved" id="gved">
 
@@ -334,7 +339,7 @@
     b.style.gridArea=b.dataset.a;
     var label=g.bonus?'Bonus':'Day '+g.day;
     b.innerHTML='<span class="in"><img src="'+g.img+'" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="chip"></span><span class="cap"><small>'+label+' · '+dlabel(g)+'</small><b>'+g.title+'</b></span></span>'+
-      '<svg class="sp s1" viewBox="0 0 20 20"><path d="M10 0l2.2 7.8L20 10l-7.8 2.2L10 20l-2.2-7.8L0 10l7.8-2.2z" fill="#E2CC97"/></svg><svg class="sp s2" viewBox="0 0 20 20"><path d="M10 0l2.2 7.8L20 10l-7.8 2.2L10 20l-2.2-7.8L0 10l7.8-2.2z" fill="#E2CC97"/></svg><svg class="sp s3" viewBox="0 0 20 20"><path d="M10 0l2.2 7.8L20 10l-7.8 2.2L10 20l-2.2-7.8L0 10l7.8-2.2z" fill="#fff"/></svg><span class="leaf"><span class="pat"></span>'+(g.bonus?'<span class="ribbon"></span><span class="no">11<em>Bonus</em></span>'+star:'<span class="no">'+g.day+'</span>')+'<span class="dt">'+dlabel(g)+'</span><span class="knob"></span><span class="tag">Open me!</span></span>';
+      '<svg class="sp s1" viewBox="0 0 20 20"><path d="M10 0l2.2 7.8L20 10l-7.8 2.2L10 20l-2.2-7.8L0 10l7.8-2.2z" fill="#E2CC97"/></svg><svg class="sp s2" viewBox="0 0 20 20"><path d="M10 0l2.2 7.8L20 10l-7.8 2.2L10 20l-2.2-7.8L0 10l7.8-2.2z" fill="#E2CC97"/></svg><svg class="sp s3" viewBox="0 0 20 20"><path d="M10 0l2.2 7.8L20 10l-7.8 2.2L10 20l-2.2-7.8L0 10l7.8-2.2z" fill="#fff"/></svg><span class="leaf"><span class="pat"></span>'+(g.bonus?'<span class="ribbon"></span><span class="no">11<em>Bonus</em></span>'+star:'<span class="no">'+g.day+'</span>')+'<span class="dt">'+dlabel(g)+'</span><span class="knob"></span></span>';
     b.addEventListener('click',function(){tap(g,b)});
     grid.appendChild(b);g.el=b;
   });
