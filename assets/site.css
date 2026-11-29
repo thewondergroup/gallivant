@@ -225,3 +225,10 @@ body.wt-on .site-ftr .top+.base{border-top-color:rgba(255,255,255,.4)}
 @media (max-width:860px){.site-ftr .ftr-news{grid-template-columns:1fr}}
 @media (max-width:460px){.site-ftr .ftr-news .f{flex-direction:column}}
 body.wt-on .site-ftr .ftr-news{border-bottom-color:rgba(255,255,255,.4)}
+/* ===== 29 Nov: Subscribe sits under the menu, above Find us; small links moved to the footer ===== */
+.drawer ol.main+.news{margin:clamp(16px,3vh,30px) 0 clamp(16px,3vh,30px) 48px;padding:0;border-top:0;grid-template-columns:auto minmax(0,380px);justify-content:start}
+.drawer ol.main+.news .f{justify-self:start}
+@media (max-width:1100px){.drawer ol.main+.news{grid-template-columns:1fr}}
+@media (max-width:860px){.drawer ol.main+.news{margin:18px 0 22px}}
+.site-ftr .top{grid-template-columns:1.3fr repeat(4,1fr)}
+@media (max-width:960px){.site-ftr .top{grid-template-columns:1fr 1fr}}
