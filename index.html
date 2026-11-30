@@ -1018,7 +1018,7 @@ var root=document.getElementById('gved');
   <div class="base"><span>© 2026 The Gallivant</span><span class="legal"><a href="https://thegallivant.co.uk/privacy-policy/" target="_blank" rel="noopener">Privacy</a><a href="https://thegallivant.co.uk/terms-and-conditions/" target="_blank" rel="noopener">Terms and conditions</a><a href="https://thegallivant.co.uk/faqs/" target="_blank" rel="noopener">FAQs</a></span><span>Test site – design preview</span></div>
 </div></footer>
 <!-- ===== 10 Days of Christmas pop-up (homepage). Self-contained: copy this whole block into an HTML widget. =====
-     CAL is the calendar page. Shows once a day per visitor, 4 seconds after the page loads.
+     CAL is the calendar page. Shows once per offer per visitor, 4 seconds after the page loads.
      Before 12pm Tue 1 Dec it teases the start; each day it shows that day's gift; it stops after the bonus closes.
      Preview any time by adding ?now=2026-12-01T13:00 to the address. -->
 <div id="g10pop" class="g10p" role="dialog" aria-modal="true" aria-labelledby="g10p-h" aria-hidden="true">
@@ -1100,7 +1100,7 @@ var root=document.getElementById('gved');
     for(var i=0;i<DAYS.length;i++){var g=DAYS[i];if(t>=opens(g)&&t<closes(g))return {k:'live',g:g,until:closes(g)}}
     return null}
   var cur=pick(); if(!cur)return;
-  var key='g10pop-'+new Date(now()).toISOString().slice(0,10);
+  var key='g10pop-'+Y+'-'+(cur.k==='tease'?'tease':cur.g.day); /* once per offer, so the new gift shows at midday */
   if(!q.get('now')){try{if(localStorage.getItem(key))return}catch(e){}}
 
   var el=document.getElementById('g10pop'),g=cur.g,last=null;
