@@ -199,6 +199,16 @@
 .gved .gift h3{font-size:clamp(32px,3.4vw,46px);margin:12px 0 14px}
 .gved .gift p.d{color:var(--ink-soft)}
 .gved .gift .offer{margin:22px 0 0;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-family:var(--serif);font-size:24px;line-height:1.25}
+.gved .gift .opts{list-style:none;margin:0;padding:0}
+.gved .gift .opts li{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.gved .gift .opts .nm{font-size:15px;line-height:1.3}
+.gved .gift .opts .pr{text-align:right;white-space:nowrap}
+.gved .gift .opts .pr b{font-family:var(--serif);font-weight:500;font-size:22px;color:var(--ink)}
+.gved .gift .opts .pr s{display:block;font-size:12px;color:var(--ink-soft)}
+.gved .gift .opts .ob{padding:10px 18px;min-height:44px;font-size:12px}
+.gved .gift .opts .ob[aria-disabled]{opacity:.45;pointer-events:none}
+.gved .gift.has-opts .offer{border-bottom:0;padding-bottom:4px}
+.gved .gift.has-opts .buy{display:none}
 .gved .gift .left{font-size:13px;letter-spacing:.06em;color:var(--ink-soft);margin:14px 0 24px}
 .gved .gift .left b{font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
 .gved .gift .btns{margin-top:auto}
@@ -288,6 +298,7 @@
       <h3 id="g10-title"></h3>
       <p class="d"></p>
       <p class="offer"></p>
+      <ul class="opts"></ul>
       <p class="left"></p>
       <div class="btns"><a class="btn btn-m buy" href="https://thegallivant.mews-giftvoucher.com/" target="_blank" rel="noopener">Buy this gift</a><a class="btn btn-i shop2" href="https://thegallivant.mews-giftvoucher.com/" target="_blank" rel="noopener">Gift shop</a></div>
     </div>
@@ -300,21 +311,22 @@
   /* ============ EDIT HERE ============
      One line per door. "offer" is the special price shown in the pop-up, e.g. "£100 for £70" or "30% off".
      Leave it empty and the pop-up says "A special price, for 24 hours only".
-     "link" can point straight at the voucher in the Mews gift shop. Times are midday UK time. */
+     "link" can point straight at the voucher in the Mews gift shop. Times are midday UK time.
+     "opts" lists each option in the pop-up: [name, special price, full price, gift shop link with its code]. */
   var SHOP='https://thegallivant.mews-giftvoucher.com/';
   var IMG='https://bunny-wp-pullzone-fg2nucp9oh.b-cdn.net/wp-content/uploads/';
   var GIFTS=[
-    {day:1,c:'magenta',p:'stars',title:'The Whole Gallivant',text:'Our most popular way to stay: a night by the sea with dinner at Harry’s, breakfast, cake at 4, English Wine at Five and morning yoga.',offer:'',img:IMG+'2023/09/TheGallivant-30-1024x707.jpeg',alt:'A bedroom at the Gallivant with a roll-top bath',link:SHOP},
-    {day:2,c:'paper',p:'dots',title:'Dinner at Harry’s',text:'Dinner at Harry’s, the table for the occasion.',offer:'',img:IMG+'2025/11/Still-2025-10-31-092223_1.8.1-1024x576.jpg',alt:'Guests raising a glass by candlelight at Harry’s',link:SHOP},
-    {day:3,c:'sage',p:'stripes',title:'Yoga class pass',text:'A pass for yoga classes at the Gallivant.',offer:'',img:IMG+'2023/10/27-1024x683.jpeg',alt:'A yoga session in the studio',link:SHOP},
-    {day:4,c:'blush',p:'check',title:'Membership',text:'Gallivant, Yoga or Friends membership. Choose the one that suits them best.',offer:'',img:IMG+'2023/10/37-1024x683.jpeg',alt:'A quiet corner for members',link:SHOP},
-    {day:5,c:'pine',p:'dots',title:'Saturday lunch for two',text:'Saturday set lunch for two at Harry’s.',offer:'',img:IMG+'2026/09/Harrys_14Jan26_Tolga_19-1024x683.jpeg',alt:'Lunch at Harry’s',link:SHOP},
-    {day:6,c:'warm',p:'stars',title:'Sunday roast for two',text:'Sunday roast for two at Harry’s.',offer:'',img:IMG+'2026/07/Roast-spread-at-The-Gallivant-1024x683.jpg',alt:'A Sunday roast at Harry’s',link:SHOP},
-    {day:7,c:'gold',p:'stripes',title:'Stayover with Breakfast',text:'A night by the sea, with breakfast in the morning.',offer:'',img:IMG+'2023/10/24-1080x854.jpeg',alt:'Breakfast in the bright dining room',link:SHOP},
-    {day:8,c:'plum',p:'check',title:'Harry’s Stayover',text:'A night by the sea with dinner at Harry’s, breakfast and cake at 4.',offer:'',img:IMG+'2025/11/Rooms_Summer2025_23-1024x684.jpeg',alt:'A bedroom at the Gallivant',link:SHOP},
-    {day:9,c:'blush',p:'stars',title:'Gallivant gift card',text:'A gift card to spend on stays or at Harry’s.',offer:'',img:IMG+'2026/11/DSCF0052-4-1024x683.jpg',alt:'Candles, presents and red cyclamen',link:SHOP},
-    {day:10,c:'magenta',p:'dots',title:'Every voucher',text:'Every Gallivant voucher at a special price, for 24 hours only.',offer:'',img:IMG+'2026/11/DSCF0064-1-1024x683.jpg',alt:'A Christmas cracker on a table laid with Harry’s plates',link:SHOP},
-    {day:11,bonus:true,hours:48,title:'Gallivant Littlestone Beach early bird',text:'Be among the first at Gallivant Littlestone Beach, opening 1 July 2027. Buy an early bird voucher at full value, and when bookings open you get a 48-hour priority preview before everyone else.',offer:'Full value voucher, plus priority booking',img:'media/littlestone-illustration.jpg',alt:'A watercolour of the house at Littlestone Beach',link:SHOP}
+    {day:1,c:'magenta',p:'stars',title:'The Whole Gallivant',text:'Our most popular way to stay: a night by the sea with dinner at Harry’s, breakfast, cake at 4, English Wine at Five and morning yoga.',offer:'30% off',img:IMG+'2023/09/TheGallivant-30-1024x707.jpeg',alt:'A bedroom at the Gallivant with a roll-top bath',link:SHOP,opts:[['Snug Cabin','£326.90','£467','https://thegallivant.mews-giftvoucher.com/product/6291/the-whole-gallivant-snug-cabin?promoCode=TWG26'],['Garden Room','£431.90','£617','https://thegallivant.mews-giftvoucher.com/product/6313/the-whole-gallivant-garden-room?promoCode=TWG26'],['Luxury Garden Room','£550.90','£787','https://thegallivant.mews-giftvoucher.com/product/6314/the-whole-gallivant-luxury-garden-room?promoCode=TWG26']]},
+    {day:2,c:'paper',p:'dots',title:'Harry’s Gift Card',text:'A gift card to spend on dinner at Harry’s, the table for the occasion.',offer:'30% off',img:IMG+'2025/11/Still-2025-10-31-092223_1.8.1-1024x576.jpg',alt:'Guests raising a glass by candlelight at Harry’s',link:SHOP,opts:[['Any value, £50 to £500','30% off','','https://thegallivant.mews-giftvoucher.com/product/6378/harrys-gift-card?promoCode=HARRYS26']]},
+    {day:3,c:'sage',p:'stripes',title:'Yoga Class Pass',text:'Yoga classes in the Open Space or on the beach.',offer:'50% off',img:IMG+'2023/10/27-1024x683.jpeg',alt:'A yoga session in the studio',link:SHOP,opts:[['5 classes','£30','£60','https://thegallivant.mews-giftvoucher.com/product/6387/yoga-class-pass-5-classes?promoCode=YOGA26'],['10 classes','£50','£100','https://thegallivant.mews-giftvoucher.com/product/6388/yoga-class-pass-10-classes?promoCode=YOGA26'],['20 classes','£80','£160','https://thegallivant.mews-giftvoucher.com/product/6389/yoga-class-pass-20-classes?promoCode=YOGA26']]},
+    {day:4,c:'blush',p:'check',title:'Membership, 6 months',text:'Gallivant, Yoga or Friends membership. Choose the one that suits them best.',offer:'50% off, with no joining fee',img:IMG+'2023/10/37-1024x683.jpeg',alt:'A quiet corner for members',link:SHOP,opts:[['Gallivant','£150','£300','https://thegallivant.mews-giftvoucher.com/product/6390/gallivant-membership-6-months?promoCode=MEMBERS26'],['Yoga','£225','£450','https://thegallivant.mews-giftvoucher.com/product/6391/yoga-membership-6-months?promoCode=MEMBERS26'],['Friends','£45','£90','https://thegallivant.mews-giftvoucher.com/product/6392/friends-membership-6-months?promoCode=MEMBERS26']]},
+    {day:5,c:'pine',p:'dots',title:'Saturday Set Lunch for Two',text:'Three courses each at Harry’s on a Saturday.',offer:'30% off',img:IMG+'2026/09/Harrys_14Jan26_Tolga_19-1024x683.jpeg',alt:'Lunch at Harry’s',link:SHOP,opts:[['Lunch for two','£54.60','£78','https://thegallivant.mews-giftvoucher.com/product/6385/saturday-set-lunch-for-two-at-harrys?promoCode=LUNCH26']]},
+    {day:6,c:'warm',p:'stars',title:'Sunday Roast for Two',text:'Three courses each at Harry’s on a Sunday.',offer:'30% off',img:IMG+'2026/07/Roast-spread-at-The-Gallivant-1024x683.jpg',alt:'A Sunday roast at Harry’s',link:SHOP,opts:[['Roast for two','£77','£110','https://thegallivant.mews-giftvoucher.com/product/6386/sunday-roast-for-two-at-harrys?promoCode=ROAST26']]},
+    {day:7,c:'gold',p:'stripes',title:'Stayover with Breakfast',text:'A night by the sea for two, with continental breakfast in the morning.',offer:'30% off',img:IMG+'2023/10/24-1080x854.jpeg',alt:'Breakfast in the bright dining room',link:SHOP,opts:[['Snug Cabin','£220.50','£315','https://thegallivant.mews-giftvoucher.com/product/6382/stayover-with-breakfast-snug-cabin?promoCode=STAY26'],['Garden Room','£325.50','£465','https://thegallivant.mews-giftvoucher.com/product/6383/stayover-with-breakfast-garden-room?promoCode=STAY26'],['Luxury Garden Room','£444.50','£635','https://thegallivant.mews-giftvoucher.com/product/6384/stayover-with-breakfast-luxury-garden-room?promoCode=STAY26']]},
+    {day:8,c:'plum',p:'check',title:'Harry’s Stayover',text:'A night by the sea with dinner at Harry’s, breakfast and cake at 4.',offer:'30% off',img:IMG+'2025/11/Rooms_Summer2025_23-1024x684.jpeg',alt:'A bedroom at the Gallivant',link:SHOP,opts:[['Snug Cabin','£297.50','£425','https://thegallivant.mews-giftvoucher.com/product/6379/harrys-stayover-snug-cabin?promoCode=HSTAY26'],['Garden Room','£402.50','£575','https://thegallivant.mews-giftvoucher.com/product/6380/harrys-stayover-garden-room?promoCode=HSTAY26'],['Luxury Garden Room','£521.50','£745','https://thegallivant.mews-giftvoucher.com/product/6381/harrys-stayover-luxury-garden-room?promoCode=HSTAY26']]},
+    {day:9,c:'blush',p:'stars',title:'Gallivant Gift Card',text:'A gift card to spend on stays or at Harry’s.',offer:'30% off',img:IMG+'2026/11/DSCF0052-4-1024x683.jpg',alt:'Candles, presents and red cyclamen',link:SHOP,opts:[['Any value, £200 to £1,500','30% off','','https://thegallivant.mews-giftvoucher.com/product/6377/gallivant-gift-card?promoCode=GIFT26']]},
+    {day:10,c:'magenta',p:'dots',title:'Every voucher',text:'Every Gallivant voucher in the gift shop at 30% off, for 24 hours only.',offer:'30% off every voucher',img:IMG+'2026/11/DSCF0064-1-1024x683.jpg',alt:'A Christmas cracker on a table laid with Harry’s plates',link:SHOP,opts:[['The whole gift shop','30% off','','https://thegallivant.mews-giftvoucher.com/?promoCode=TENDAYS26']]},
+    {day:11,bonus:true,hours:48,title:'Gallivant Littlestone Beach Early Bird Gift Card',text:'Be among the first at Gallivant Littlestone Beach, opening 1 July 2027. Buy an early bird gift card at full value, and when bookings open you get a 48-hour priority preview before everyone else.',offer:'Full value, plus priority booking',img:'media/littlestone-illustration.jpg',alt:'Romney Bay House at Littlestone Beach, the future Gallivant Littlestone Beach',link:SHOP,opts:[['Any value, £200 to £1,500','Full value','','https://thegallivant.mews-giftvoucher.com/product/6405/gallivant-littlestone-beach-early-bird-gift-card']]}
   ];
   var Y=2026,M=11; // December 2026. UK is on GMT in December, so midday is 12:00 UTC.
   /* =================================== */
@@ -375,6 +387,11 @@
     modal.querySelector('.d').textContent=g.text;
     modal.querySelector('.offer').textContent=g.offer||'A special price, for 24 hours only';
     var buy=modal.querySelector('.buy');buy.href=g.link||SHOP;
+    var ul=modal.querySelector('.opts');ul.innerHTML='';
+    (g.opts||[]).forEach(function(o){var li=document.createElement('li');
+      li.innerHTML='<span class="nm">'+o[0]+'</span><span class="pr"><b>'+o[1]+'</b>'+(o[2]?'<s>'+o[2]+'</s>':'')+'</span><a class="btn btn-m ob" target="_blank" rel="noopener"></a>';
+      var a=li.querySelector('a');a.href=o[3];a.dataset.href=o[3];a.setAttribute('aria-label','Buy '+g.title+': '+o[0]);ul.appendChild(li)});
+    modal.classList.toggle('has-opts',!!(g.opts&&g.opts.length));
     tickModal();
     modal.classList.add('on');modal.setAttribute('aria-hidden','false');document.documentElement.style.overflow='hidden';
     setTimeout(function(){modal.querySelector('.x').focus()},50);
@@ -388,6 +405,7 @@
     var s=state(cur),left=modal.querySelector('.left'),buy=modal.querySelector('.buy');
     if(s==='live'){left.innerHTML='Door closes in <b>'+span(closes(cur)-now())+'</b>';buy.removeAttribute('aria-disabled');buy.textContent='Buy this gift'}
     else{left.textContent='This door has closed for another year.';buy.setAttribute('aria-disabled','true');buy.textContent='This gift has gone'}
+    modal.querySelectorAll('.opts a').forEach(function(a){if(s==='live'){a.href=a.dataset.href;a.removeAttribute('aria-disabled');a.textContent='Buy'}else{a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.textContent='Gone'}});
   }
 
   var clock=root.querySelector('.clock'),lbl=clock.querySelector('.lbl'),nxt=clock.querySelector('.nxt'),U={};
