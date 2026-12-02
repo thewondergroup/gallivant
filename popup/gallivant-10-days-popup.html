@@ -85,7 +85,7 @@
   if(!q.get('now')){try{if(localStorage.getItem(key))return}catch(e){}}
 
   var el=document.getElementById('g10pop'),g=cur.g,last=null;
-  el.querySelector('img').src=g.img;
+  var im=el.querySelector('img'),tries=0;im.onerror=function(){if(tries++<3)setTimeout(function(){im.src=g.img+(g.img.indexOf('?')<0?'?':'&')+'r='+tries},800*tries)};im.src=g.img; /* retry if the photo is slow to load */
   el.querySelector('.g10p-badge').textContent=cur.k==='tease'?'Starts tomorrow':(g.bonus?'Bonus day':'Day '+g.day+' · Today only');
   el.querySelector('h2').textContent=cur.k==='tease'?g.title:g.title;
   el.querySelector('.g10p-off').textContent=g.offer||'';
