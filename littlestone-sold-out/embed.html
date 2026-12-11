@@ -1,8 +1,7 @@
 <!-- The Gallivant Littlestone Beach: Preview Launch Week sold out page.
      Paste this whole block into a new WordPress page (Custom HTML block), e.g. /littlestone-sold-out/
      Sign-ups go to the main Gallivant Mailchimp list (same list as the site footer).
-     The early bird section switches itself on at 12pm Saturday 12 December (UK time).
-     Preview any time by adding ?now=2026-12-12T13:00 to the page address. -->
+ -->
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 .gvso{--ink:#2B2A28;--soft:#5E5C52;--cream:#F2EDE0;--paper:#F8F4EA;--green:#26332B;--gold:#E2CC97;--mag:#C2187F;--mag2:#A8136F;--line:rgba(43,42,40,.16);
@@ -11,15 +10,15 @@
 .gvso img{display:block;max-width:100%}
 .gvso .serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400}
 .gvso .eb{font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:500}
-.gvso .hero{position:relative;min-height:min(88vh,760px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--green)}
-.gvso .hero .bg{position:absolute;inset:0;background:url(https://thewondergroup.github.io/gallivant/gallivant-littlestone-beach/media/now.jpg) center 35%/cover no-repeat;transform:scale(1.04)}
-.gvso .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,26,22,.25) 0%,rgba(20,26,22,.55) 38%,rgba(20,26,22,.93) 100%)}
-.gvso .hero .in{position:relative;z-index:2;width:100%;max-width:1120px;margin:0 auto;padding:0 24px 150px}
+.gvso .hero{position:relative;min-height:min(86vh,720px);display:grid;grid-template-columns:1fr 1.15fr;color:#fff;overflow:hidden;background:var(--green)}
+.gvso .hero .bg{position:relative;order:2;min-height:320px;background:url(https://thewondergroup.github.io/gallivant/gallivant-littlestone-beach/media/now.jpg) center 40%/cover no-repeat}
+.gvso .hero:after{display:none}
+.gvso .hero .in{position:relative;z-index:2;order:1;align-self:center;padding:72px clamp(24px,5vw,72px) 150px}
 .gvso .hero .eb{color:var(--gold)}
-.gvso h1{font-size:clamp(44px,8vw,96px);line-height:.98;margin:16px 0 22px;letter-spacing:-.01em}
+.gvso h1{font-size:clamp(48px,7vw,92px);line-height:.98;margin:16px 0 22px;letter-spacing:-.01em}
 .gvso h1 em{font-style:italic;color:var(--gold)}
 .gvso .hero p.lead{font-size:clamp(17px,2vw,20px);max-width:560px;color:rgba(255,255,255,.88);font-weight:300}
-.gvso .stamp{position:absolute;z-index:3;right:max(24px,calc(50% - 540px));top:clamp(90px,16vh,150px);width:clamp(140px,18vw,190px);aspect-ratio:1;border-radius:50%;
+.gvso .stamp{position:absolute;z-index:3;right:clamp(18px,4vw,56px);top:clamp(24px,6vh,56px);width:clamp(140px,18vw,190px);aspect-ratio:1;border-radius:50%;
   border:3px solid #fff;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:rotate(-12deg);
   background:rgba(194,24,127,.92);box-shadow:0 0 0 8px rgba(194,24,127,.25),0 18px 40px rgba(0,0,0,.3);animation:gvsoStamp .9s cubic-bezier(.2,1.6,.4,1) .3s both}
 .gvso .stamp:before{content:"";position:absolute;inset:8px;border:1px dashed rgba(255,255,255,.7);border-radius:50%}
@@ -42,8 +41,9 @@
 .gvso .done form,.gvso .done .fine{display:none}.gvso .done .msg{display:block}
 .gvso .err{color:var(--mag);font-size:13px;min-height:1em}
 .gvso .eb2{max-width:1120px;margin:0 auto;padding:96px 24px 40px;display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.gvso .eb2.solo{grid-template-columns:1fr;max-width:900px;padding-bottom:0}
 .gvso .eb2 .ph{position:relative}
-.gvso .eb2 .ph img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.gvso .eb2 .ph img{width:100%;aspect-ratio:16/9;object-fit:cover}
 .gvso .eb2 .ph .tag{position:absolute;left:-14px;bottom:24px;background:var(--green);color:var(--gold);padding:12px 18px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:500}
 .gvso .eb2 .eb{color:var(--soft)}
 .gvso .price{font-size:clamp(34px,4vw,44px);color:var(--mag);margin:14px 0 4px;line-height:1}
@@ -58,8 +58,8 @@
 .gvso .arch p.f{margin-top:22px;font-size:15px;color:var(--soft)}
 .gvso .arch a{color:var(--mag)}
 @media (max-width:760px){
-  .gvso .hero .in{padding-bottom:130px}
-  .gvso .stamp{top:84px;right:18px;width:150px}
+  .gvso .hero{grid-template-columns:1fr}.gvso .hero .bg{order:0;min-height:46vh}.gvso .hero .in{padding:36px 24px 130px}
+  .gvso .stamp{top:20px;right:16px;width:128px}
   .gvso form{grid-template-columns:1fr}
   .gvso .card{margin:-80px 14px 0}
   .gvso .eb2{grid-template-columns:1fr;gap:36px;padding-top:64px}
@@ -71,10 +71,10 @@
 <div class="gvso" id="gvso">
   <section class="hero" aria-labelledby="gvso-h">
     <div class="bg" role="img" aria-label="The Gallivant Littlestone Beach, on the seafront at Littlestone"></div>
-    <div class="stamp" aria-hidden="true"><b>Sold<br>out</b><small>In two hours</small></div>
+    <div class="stamp" aria-hidden="true"><b>Sold<br>out</b><small>Thank you</small></div>
     <div class="in">
       <p class="eb">The Gallivant Littlestone Beach · Preview Launch Week</p>
-      <h1 class="serif" id="gvso-h">All 50 nights.<br><em>Gone in two hours.</em></h1>
+      <h1 class="serif" id="gvso-h">All nights.<br><em>Gone.</em></h1>
       <p class="lead">Thank you. We knew you’d love it, but we didn’t think you’d love it quite this much. Our Preview Launch Week is now full.</p>
     </div>
   </section>
@@ -94,24 +94,10 @@
     <div class="msg" role="status"><b>You’re on the list</b>We’ll be in touch before anyone else hears. Keep an eye on your inbox, and check your spam folder just in case.</div>
   </section>
 
-  <section class="eb2" aria-labelledby="gvso-eb">
+  <section class="eb2 solo">
     <div class="ph">
-      <img src="https://thewondergroup.github.io/gallivant/gallivant-littlestone-beach/media/romney-bay-house-road.jpg" alt="Romney Bay House, the future Gallivant Littlestone Beach" loading="lazy">
+      <img src="https://thewondergroup.github.io/gallivant/gallivant-littlestone-beach/media/house-steps-family.jpg" alt="Romney Bay House in its early days, with a family on the steps" loading="lazy">
       <span class="tag">Opening summer 2027</span>
-    </div>
-    <div>
-      <p class="eb">Can’t wait?</p>
-      <h2 class="serif" id="gvso-eb">The next best thing</h2>
-      <p>Our early bird gift card for The Gallivant Littlestone Beach is full value, and comes with something you can’t usually buy: 48 hours to book before bookings open to everyone.</p>
-      <p class="price serif">£200 to £1,500</p>
-      <p style="color:var(--soft)">Full value, plus 48-hour priority booking</p>
-      <ul class="how">
-        <li data-n="1">Choose any value. £500 gives you £500 to spend.</li>
-        <li data-n="2">Before bookings open to everyone, you get 48 hours to book first.</li>
-        <li data-n="3">It makes a rather lovely Christmas present, too.</li>
-      </ul>
-      <a class="btn" id="gvso-buy" href="https://thegallivant.mews-giftvoucher.com/product/6576/gallivant-littlestone-beach-early-bird-gift-card">Get the early bird gift card</a>
-      <p class="when" id="gvso-when"></p>
     </div>
   </section>
 
@@ -125,21 +111,7 @@
 <script>
 (function(){
   var root=document.getElementById('gvso');if(!root)return;
-  /* Early bird gift card goes on sale at 12pm Saturday 12 December (UK time = UTC in December) */
-  var OPENS=Date.UTC(2026,11,12,12,0),q=new URLSearchParams(location.search),off=0;
-  if(q.get('now')){var s=Date.parse(q.get('now')+(/Z|[+-]\d\d:?\d\d$/.test(q.get('now'))?'':'Z'));if(!isNaN(s))off=s-Date.now()}
-  function now(){return Date.now()+off}
-  var buy=document.getElementById('gvso-buy'),when=document.getElementById('gvso-when'),href=buy.getAttribute('href');
-  function pad(n){return (n<10?'0':'')+n}
-  function tick(){
-    var ms=OPENS-now();
-    if(ms>0){var s=Math.floor(ms/1000),h=Math.floor(s/3600);
-      buy.removeAttribute('href');buy.setAttribute('aria-disabled','true');buy.textContent='On sale 12pm Saturday';
-      when.innerHTML='Goes on sale at 12pm on Saturday 12 December · <b>'+pad(h)+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60)+'</b>';}
-    else{buy.setAttribute('href',href);buy.removeAttribute('aria-disabled');buy.textContent='Get the early bird gift card';when.textContent='On sale now';return true}
-  }
-  if(!tick()){var t=setInterval(function(){if(tick())clearInterval(t)},1000)}
-
+  var q=new URLSearchParams(location.search);
   /* Mailchimp sign-up, sent in the background so people stay on the page */
   var form=document.getElementById('gvso-form'),card=document.getElementById('gvso-card'),err=document.getElementById('gvso-err');
   form.addEventListener('submit',function(e){
