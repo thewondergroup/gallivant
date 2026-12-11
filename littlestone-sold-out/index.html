@@ -140,6 +140,9 @@
 (function(){
   var root=document.getElementById('gvso');if(!root)return;
   var q=new URLSearchParams(location.search);
+  /* Mailchimp sign-up, sent in the background so people stay on the page.
+     TAG: paste the number from Mailchimp's embedded form code (name="tags" value="...") to tag these sign-ups, e.g. var TAG='1234567'; */
+  var TAG='';
   /* Mailchimp sign-up, sent in the background so people stay on the page */
   var form=document.getElementById('gvso-form'),card=document.getElementById('gvso-card'),err=document.getElementById('gvso-err');
   form.addEventListener('submit',function(e){
@@ -151,7 +154,7 @@
     window[cb]=function(r){delete window[cb];sc.remove();btn.disabled=false;btn.textContent='Count me in';
       if(r&&(r.result==='success'||/already subscribed/i.test(r.msg||''))){card.classList.add('done');}
       else{err.innerHTML=(r&&r.msg?String(r.msg).replace(/^\d+ - /,''):'Something went wrong. Please try again.');}};
-    var p=new URLSearchParams();p.set('EMAIL',email);p.set('FNAME',form.FNAME.value.trim());p.set('c',cb);
+    var p=new URLSearchParams();p.set('EMAIL',email);p.set('FNAME',form.FNAME.value.trim());p.set('c',cb);if(TAG)p.set('tags',TAG);
     p.set('b_5cf660c0d46e56a736e6cffa4_2de0bbf093',form['b_5cf660c0d46e56a736e6cffa4_2de0bbf093'].value);
     sc.src='https://thegallivant.us8.list-manage.com/subscribe/post-json?u=5cf660c0d46e56a736e6cffa4&id=2de0bbf093&'+p.toString();
     sc.onerror=function(){btn.disabled=false;btn.textContent='Count me in';err.textContent='Something went wrong. Please try again.'};
