@@ -1086,21 +1086,22 @@ var root=document.getElementById('gved');
     {day:8,title:'Harry’s Stayover',offer:'30% off',text:'A night by the sea with dinner at Harry’s, breakfast and cake at 4, from £297.50.',img:IMG+'2025/11/Rooms_Summer2025_23-1024x684.jpeg'},
     {day:9,title:'Gallivant Gift Card',offer:'30% off',text:'A gift card to spend on stays or at Harry’s, any value from £200 to £1,500.',img:IMG+'2026/11/DSCF0052-4-1024x683.jpg'},
     {day:10,title:'Every voucher',offer:'30% off the whole gift shop',text:'The last day: every Gallivant voucher at 30% off, for 24 hours only.',img:IMG+'2026/11/DSCF0064-1-1024x683.jpg'},
-    {day:11,bonus:true,hours:48,title:'Littlestone Beach Preview Launch Week',offer:'£250 · Only 50 nights',text:'Be one of the first through the door at our new hotel. One night with breakfast for two, at the end of June or beginning of July 2027.',img:'10-days-of-christmas/media/littlestone-illustration.jpg'}
+    {day:11,bonus:true,hours:72,key:'11-early-bird',title:'Littlestone Beach Early Bird Gift Card',offer:'Full value, plus 48-hour priority booking',text:'Our Preview Launch Week sold out in two hours. The next best thing: a gift card for our new hotel, £200 to £1,500, with first dibs on booking.',img:'10-days-of-christmas/media/littlestone-illustration.jpg'}
   ];
   var TEASE={title:'10 days. 10 gifts.',offer:'Our biggest discounts of the year',text:'From Tuesday 1 December, a new Gallivant gift every day at midday, each at a special price for 24 hours only.',img:IMG+'2025/11/CHRISTMAS-INTERIORS-2020-167-of-184-1024x683.jpeg'};
 
   var q=new URLSearchParams(location.search),off=0;
   if(q.get('now')){var s=Date.parse(q.get('now')+(/Z|[+-]\d\d:?\d\d$/.test(q.get('now'))?'':'Z'));if(!isNaN(s))off=s-Date.now()}
   function now(){return Date.now()+off}
+  (function(){var g=DAYS.filter(function(x){return x.day===11})[0];if(g&&now()<Date.UTC(2026,11,12,12)){g.title='Littlestone Beach: sold out in two hours';g.offer='Something new at 12pm Saturday';g.text='All 50 Preview Launch Week nights have gone. Thank you! A new Littlestone gift opens on the calendar at midday tomorrow.';g.key='11-sold';g.until=Date.UTC(2026,11,12,12);g.lbl='New gift in';g.go='See the calendar';}})();
   function opens(g){return Date.UTC(Y,M,g.day,12)}
   function closes(g){return opens(g)+(g.hours||24)*36e5}
   function pick(){var t=now();
     if(t<opens(DAYS[0]))return {k:'tease',g:TEASE,until:opens(DAYS[0])};
-    for(var i=0;i<DAYS.length;i++){var g=DAYS[i];if(t>=opens(g)&&t<closes(g))return {k:'live',g:g,until:closes(g)}}
+    for(var i=0;i<DAYS.length;i++){var g=DAYS[i];if(t>=opens(g)&&t<closes(g))return {k:'live',g:g,until:g.until||closes(g)}}
     return null}
   var cur=pick(); if(!cur)return;
-  var key='g10pop-'+Y+'-'+(cur.k==='tease'?'tease':cur.g.day); /* once per offer, so the new gift shows at midday */
+  var key='g10pop-'+Y+'-'+(cur.k==='tease'?'tease':(cur.g.key||cur.g.day)); /* once per offer, so the new gift shows at midday */
   if(!q.get('now')){try{if(localStorage.getItem(key))return}catch(e){}}
 
   var el=document.getElementById('g10pop'),g=cur.g,last=null;
@@ -1109,8 +1110,8 @@ var root=document.getElementById('gved');
   el.querySelector('h2').textContent=cur.k==='tease'?g.title:g.title;
   el.querySelector('.g10p-off').textContent=g.offer||'';
   el.querySelector('.g10p-d').textContent=g.text;
-  el.querySelector('.g10p-lbl').textContent=cur.k==='tease'?'Day 1 opens in':'Ends in';
-  var go=el.querySelector('.g10p-go');go.href=CAL;go.textContent=cur.k==='tease'?'See the calendar':'See today’s gift';
+  el.querySelector('.g10p-lbl').textContent=cur.k==='tease'?'Day 1 opens in':(g.lbl||'Ends in');
+  var go=el.querySelector('.g10p-go');go.href=CAL;go.textContent=cur.k==='tease'?'See the calendar':(g.go||'See today’s gift');
   function pad(n){return (n<10?'0':'')+n}
   function tick(){var ms=Math.max(0,cur.until-now()),s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600);
     el.querySelector('.g10p-clock b').textContent=(d?d+'d ':'')+pad(h)+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60)}

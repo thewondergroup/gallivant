@@ -326,7 +326,7 @@
     {day:8,c:'plum',p:'check',title:'Harry’s Stayover',text:'A night by the sea with dinner at Harry’s, breakfast and cake at 4.',offer:'30% off',img:IMG+'2025/11/Rooms_Summer2025_23-1024x684.jpeg',alt:'A bedroom at the Gallivant',link:SHOP,opts:[['Snug Cabin','£297.50','£425','https://thegallivant.mews-giftvoucher.com/product/6379/harrys-stayover-snug-cabin?promoCode=HSTAY26'],['Garden Room','£402.50','£575','https://thegallivant.mews-giftvoucher.com/product/6380/harrys-stayover-garden-room?promoCode=HSTAY26'],['Luxury Garden Room','£521.50','£745','https://thegallivant.mews-giftvoucher.com/product/6381/harrys-stayover-luxury-garden-room?promoCode=HSTAY26']]},
     {day:9,c:'blush',p:'stars',title:'Gallivant Gift Card',text:'A gift card to spend on stays or at Harry’s.',offer:'30% off',img:IMG+'2026/11/DSCF0052-4-1024x683.jpg',alt:'Candles, presents and red cyclamen',link:SHOP,opts:[['Any value, £200 to £1,500','30% off','','https://thegallivant.mews-giftvoucher.com/product/6377/gallivant-gift-card?promoCode=GIFT26']]},
     {day:10,c:'magenta',p:'dots',title:'Every voucher',text:'Every Gallivant voucher in the gift shop at 30% off, for 24 hours only.',offer:'30% off every voucher',img:IMG+'2026/11/DSCF0064-1-1024x683.jpg',alt:'A Christmas cracker on a table laid with Harry’s plates',link:SHOP,opts:[['The whole gift shop','30% off','','https://thegallivant.mews-giftvoucher.com/?promoCode=TENDAYS26']]},
-    {day:11,bonus:true,hours:48,title:'The Gallivant Littlestone Beach Preview Launch Week',text:'Be one of the first through the door at our new hotel. One night in a bedroom chosen by us, with breakfast for two, during our Preview Launch Week at the end of June and beginning of July 2027. We’ll send you a link to choose your date nearer the time.',offer:'£250 · Only 50 nights',img:'media/littlestone-illustration.jpg',alt:'Romney Bay House at Littlestone Beach, the future Gallivant Littlestone Beach',link:'https://thegallivant.mews-giftvoucher.com/product/6405/gallivant-littlestone-beach-early-bird-gift-card',opts:[['One night, breakfast for two','£250','','https://thegallivant.mews-giftvoucher.com/product/6405/gallivant-littlestone-beach-early-bird-gift-card']]}
+    {day:11,bonus:true,hours:72,title:'The Gallivant Littlestone Beach Early Bird Gift Card',text:'Our Preview Launch Week sold out in two hours, so here’s the next best thing. A full value gift card for our new hotel, plus 48 hours to book before bookings open to everyone.',offer:'£200 to £1,500 · Full value, plus priority booking',img:'media/littlestone-illustration.jpg',alt:'Romney Bay House at Littlestone Beach, the future Gallivant Littlestone Beach',link:'https://thegallivant.mews-giftvoucher.com/product/6576/gallivant-littlestone-beach-early-bird-gift-card',opts:[['Gift card, any value from £200 to £1,500','Full value','','https://thegallivant.mews-giftvoucher.com/product/6576/gallivant-littlestone-beach-early-bird-gift-card']]}
   ];
   var Y=2026,M=11; // December 2026. UK is on GMT in December, so midday is 12:00 UTC.
   /* =================================== */
@@ -335,6 +335,7 @@
   var q=new URLSearchParams(location.search),offset=0;
   if(q.get('now')){var sim=Date.parse(q.get('now')+(/Z|[+-]\d\d:?\d\d$/.test(q.get('now'))?'':'Z'));if(!isNaN(sim))offset=sim-Date.now();}
   function now(){return Date.now()+offset}
+  (function(){var g=GIFTS.filter(function(x){return x.day===11})[0];if(g&&now()<Date.UTC(2026,11,12,12)){g.title='Preview Launch Week: sold out';g.text='All 50 Preview Launch Week nights at The Gallivant Littlestone Beach went in two hours. Thank you! Something new opens behind this door at 12pm on Saturday 12 December.';g.offer='Sold out in two hours';g.opts=[];g.sold=true;}})();
   function opens(g){return Date.UTC(Y,M,g.day,12)}
   function closes(g){return opens(g)+(g.hours||24)*36e5}
   function state(g,t){t=t||now();return t<opens(g)?'locked':t<closes(g)?'live':'past'}
@@ -403,7 +404,8 @@
   function tickModal(){
     if(!cur)return;
     var s=state(cur),left=modal.querySelector('.left'),buy=modal.querySelector('.buy');
-    if(s==='live'){left.innerHTML='Door closes in <b>'+span(closes(cur)-now())+'</b>';buy.removeAttribute('aria-disabled');buy.textContent='Buy this gift'}
+    if(s==='live'&&cur.sold){left.innerHTML='Sold out. <b>Something new opens here at 12pm Saturday.</b>';buy.setAttribute('aria-disabled','true');buy.textContent='Sold out'}
+    else if(s==='live'){left.innerHTML='Door closes in <b>'+span(closes(cur)-now())+'</b>';buy.removeAttribute('aria-disabled');buy.textContent='Buy this gift'}
     else{left.textContent='This door has closed for another year.';buy.setAttribute('aria-disabled','true');buy.textContent='This gift has gone'}
     modal.querySelectorAll('.opts a').forEach(function(a){if(s==='live'){a.href=a.dataset.href;a.removeAttribute('aria-disabled');a.textContent='Buy'}else{a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.textContent='Gone'}});
   }
