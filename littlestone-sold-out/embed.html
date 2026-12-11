@@ -57,10 +57,23 @@
 .gvso .arch .eb{color:var(--soft);margin-top:16px}
 .gvso .arch p.f{margin-top:22px;font-size:15px;color:var(--soft)}
 .gvso .arch a{color:var(--mag)}
-.gvso .ig{background:var(--green);color:#fff;text-align:center;padding:80px 24px 88px}
+.gvso .ig{background:var(--green);color:#fff;text-align:center;padding:80px 24px 88px;margin-top:96px}
 .gvso .ig .eb{color:var(--gold)}
 .gvso .ig h2{color:#fff}
 .gvso .ig p{color:rgba(255,255,255,.8);max-width:520px;margin:0 auto 28px}
+.gvso .ig .igrid{max-width:1040px;margin:12px auto 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:18px;text-align:left}
+.gvso .ig .feat{margin:0;position:relative}
+.gvso .ig video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#111;display:block}
+.gvso .ig figcaption{padding:12px 2px 0}
+.gvso .ig .eps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-content:start}
+.gvso .ig .epc{display:block;color:#fff;text-decoration:none;position:relative}
+.gvso .ig .epc:before{content:"";position:absolute;z-index:2;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.45) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M9 7l8 5-8 5z%27 fill=%27white%27/%3E%3C/svg%3E") center/20px no-repeat}
+.gvso .ig .epc img{width:100%;aspect-ratio:418/650;object-fit:cover;transition:transform .3s,opacity .3s}
+.gvso .ig .epc:hover img{opacity:.85}
+.gvso .ig .n{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-top:10px}
+.gvso .ig .feat .n{margin-top:0}
+.gvso .ig b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:20px;line-height:1.15;margin-top:4px}
+@media (max-width:760px){.gvso .ig .igrid{grid-template-columns:1fr}.gvso .ig .feat{max-width:340px;margin:0 auto;width:100%}.gvso .ig .eps{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.gvso .ig b{font-size:18px}}
 @media (max-width:760px){
   .gvso .hero{grid-template-columns:1fr}.gvso .hero .bg{order:0;min-height:46vh}.gvso .hero .in{padding:36px 24px 130px}
   .gvso .stamp{top:20px;right:16px;width:128px}
@@ -98,22 +111,26 @@
     <div class="msg" role="status"><b>You’re on the list</b>We’ll be in touch before anyone else hears. Keep an eye on your inbox, and check your spam folder just in case.</div>
   </section>
 
-  <section class="eb2 solo">
-    <div class="ph">
-      <img src="https://thewondergroup.github.io/gallivant/gallivant-littlestone-beach/media/house-steps-family.jpg" alt="Romney Bay House in its early days, with a family on the steps" loading="lazy">
-      <span class="tag">Opening summer 2027</span>
-    </div>
-  </section>
 
-  <section class="arch">
-    <img src="https://thewondergroup.github.io/gallivant/gallivant-littlestone-beach/media/beach-days.jpg" alt="Old black and white photos of families on the beach at Littlestone" loading="lazy">
-    <p class="eb">Beach days at Littlestone, from the archive</p>
-  </section>
 
   <section class="ig" aria-labelledby="gvso-ig">
-    <p class="eb">On Instagram</p>
+    <p class="eb">The series · On Instagram</p>
     <h2 class="serif" id="gvso-ig">Follow along the whole build</h2>
-    <p>From the first wall coming down to the last cushion going on, we’re sharing every step of bringing Romney Bay House back to life.</p>
+    <p>We’re sharing every step of bringing Romney Bay House back to life, the good days and the rest. Start with episode one.</p>
+    <div class="igrid">
+      <figure class="feat">
+        <video controls playsinline preload="none" poster="https://thewondergroup.github.io/gallivant/gallivant-littlestone-beach/media/we-bought-a-hotel-poster.jpg"><source src="https://thewondergroup.github.io/gallivant/gallivant-littlestone-beach/media/we-bought-a-hotel.mp4" type="video/mp4"></video>
+        <figcaption><span class="n">Episode 1</span><b>We bought a hotel</b></figcaption>
+      </figure>
+      <div class="eps">
+        <a class="epc" href="https://www.instagram.com/gallivantlittlestone/reel/DcrKxnxMjhK/" target="_blank" rel="noopener"><img src="https://thewondergroup.github.io/gallivant/gallivant-littlestone-beach/media/ep/ep2.jpg" alt="" loading="lazy"><span class="n">Episode 2</span><b>The secret history of this house</b></a>
+        <a class="epc" href="https://www.instagram.com/gallivantlittlestone/reel/Dc3dcnrsnTQ/" target="_blank" rel="noopener"><img src="https://thewondergroup.github.io/gallivant/gallivant-littlestone-beach/media/ep/ep3.jpg" alt="" loading="lazy"><span class="n">Episode 3</span><b>Hollywood came to Littlestone</b></a>
+        <a class="epc" href="https://www.instagram.com/gallivantlittlestone/reel/Dc_o6boMRly/" target="_blank" rel="noopener"><img src="https://thewondergroup.github.io/gallivant/gallivant-littlestone-beach/media/ep/ep4.jpg" alt="" loading="lazy"><span class="n">Episode 4</span><b>Everything goes wrong</b></a>
+        <a class="epc" href="https://www.instagram.com/gallivantlittlestone/reel/Ddbq0aCM0Q8/" target="_blank" rel="noopener"><img src="https://thewondergroup.github.io/gallivant/gallivant-littlestone-beach/media/ep/ep5.jpg" alt="" loading="lazy"><span class="n">Episode 5</span><b>The walls come down</b></a>
+        <a class="epc" href="https://www.instagram.com/gallivantlittlestone/reel/DdzbzNAMxLz/" target="_blank" rel="noopener"><img src="https://thewondergroup.github.io/gallivant/gallivant-littlestone-beach/media/ep/ep6.jpg" alt="" loading="lazy"><span class="n">Episode 6</span><b>Why they called it the Mustard Pot</b></a>
+        <a class="epc" href="https://www.instagram.com/gallivantlittlestone/reel/Dd9cHgrstwa/" target="_blank" rel="noopener"><img src="https://thewondergroup.github.io/gallivant/gallivant-littlestone-beach/media/ep/ep7.jpg" alt="" loading="lazy"><span class="n">Episode 7</span><b>The tour: bottom floor</b></a>
+      </div>
+    </div>
     <a class="btn" href="https://www.instagram.com/gallivantlittlestone/" target="_blank" rel="noopener">Follow @gallivantlittlestone</a>
   </section>
 </div>
