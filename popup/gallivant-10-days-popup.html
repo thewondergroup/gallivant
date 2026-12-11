@@ -67,14 +67,14 @@
     {day:8,title:'Harry’s Stayover',offer:'30% off',text:'A night by the sea with dinner at Harry’s, breakfast and cake at 4, from £297.50.',img:IMG+'2025/11/Rooms_Summer2025_23-1024x684.jpeg'},
     {day:9,title:'Gallivant Gift Card',offer:'30% off',text:'A gift card to spend on stays or at Harry’s, any value from £200 to £1,500.',img:IMG+'2026/11/DSCF0052-4-1024x683.jpg'},
     {day:10,title:'Every voucher',offer:'30% off the whole gift shop',text:'The last day: every Gallivant voucher at 30% off, for 24 hours only.',img:IMG+'2026/11/DSCF0064-1-1024x683.jpg'},
-    {day:11,bonus:true,hours:72,key:'11-early-bird',title:'Littlestone Beach Early Bird Gift Card',offer:'Full value, plus 48-hour priority booking',text:'Our Preview Launch Week sold out in two hours. The next best thing: a gift card for our new hotel, £200 to £1,500, with first dibs on booking.',img:'https://thewondergroup.github.io/gallivant/10-days-of-christmas/media/littlestone-illustration.jpg'}
+    {day:11,bonus:true,hours:72,key:'11-early-bird',title:'Littlestone Beach Early Bird Gift Card',offer:'Book before anyone else',text:'Our Preview Launch Week sold out in minutes. The next best thing: a full value gift card for our new hotel, £200 to £1,500, with 48 hours to book before everyone else.',img:'https://thewondergroup.github.io/gallivant/10-days-of-christmas/media/littlestone-illustration.jpg'}
   ];
   var TEASE={title:'10 days. 10 gifts.',offer:'Our biggest discounts of the year',text:'From Tuesday 1 December, a new Gallivant gift every day at midday, each at a special price for 24 hours only.',img:IMG+'2025/11/CHRISTMAS-INTERIORS-2020-167-of-184-1024x683.jpeg'};
 
   var q=new URLSearchParams(location.search),off=0;
   if(q.get('now')){var s=Date.parse(q.get('now')+(/Z|[+-]\d\d:?\d\d$/.test(q.get('now'))?'':'Z'));if(!isNaN(s))off=s-Date.now()}
   function now(){return Date.now()+off}
-  (function(){var g=DAYS.filter(function(x){return x.day===11})[0];if(g&&now()<Date.UTC(2026,11,12,12)){g.title='Littlestone Beach: sold out in two hours';g.offer='Something new at 12pm Saturday';g.text='All 50 Preview Launch Week nights have gone. Thank you! A new Littlestone gift opens on the calendar at midday tomorrow.';g.key='11-sold';g.until=Date.UTC(2026,11,12,12);g.lbl='New gift in';g.go='See the calendar';}})();
+  (function(){var g=DAYS.filter(function(x){return x.day===11})[0];if(g&&now()<Date.UTC(2026,11,12,12)){g.title='Littlestone Beach: sold out in minutes';g.offer='Something new at 12pm Saturday';g.text='Our Preview Launch Week has gone. Thank you! A new Littlestone gift opens on the calendar at midday tomorrow.';g.key='11-sold';g.until=Date.UTC(2026,11,12,12);g.lbl='New gift in';g.go='See the calendar';}})();
   function opens(g){return Date.UTC(Y,M,g.day,12)}
   function closes(g){return opens(g)+(g.hours||24)*36e5}
   function pick(){var t=now();
