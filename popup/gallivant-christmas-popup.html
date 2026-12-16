@@ -14,14 +14,14 @@
       <p class="gxp-links">
         <a href="https://thegallivant.co.uk/christmas/" data-until="2026-12-24T12:00">Christmas</a>
         <a href="https://thegallivant.co.uk/christmas/" data-until="2026-12-27T12:00">Boxing Day</a>
-        <a href="https://thegallivant.co.uk/new-year/" data-until="2026-12-31T18:00">New Year</a>
+        <a href="https://www.harryscambersands.co.uk/book-a-table" data-until="2026-12-31T18:00">New Year’s Eve</a>
       </p>
-      <a class="gxp-go" href="https://thegallivant.co.uk/christmas/" data-after="2026-12-26T12:00" data-href2="https://thegallivant.co.uk/new-year/" data-text2="Plan your New Year">Plan your Christmas</a>
+      <a class="gxp-go" href="https://thegallivant.co.uk/christmas/" data-after="2026-12-26T12:00" data-href2="https://www.harryscambersands.co.uk/book-a-table" data-text2="Book a table at Harry’s">Plan your Christmas</a>
     </div>
   </div>
 </div>
 <style>
-.gxp{position:fixed;right:24px;bottom:24px;z-index:99999;width:360px;max-width:calc(100vw - 24px);opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .45s,visibility .45s,transform .55s cubic-bezier(.2,.8,.2,1)}
+.gxp{position:fixed;right:24px;bottom:24px;z-index:99999;width:380px;max-width:calc(100vw - 24px);opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .45s,visibility .45s,transform .55s cubic-bezier(.2,.8,.2,1)}
 .gxp.on{opacity:1;visibility:visible;transform:none}
 .gxp-box{position:relative;max-height:calc(100vh - 48px);overflow:auto;background:#26332B;color:#F2EDE0;box-shadow:0 18px 50px rgba(0,0,0,.35)}
 .gxp-box::after{content:"";position:absolute;inset:7px;border:1px solid rgba(226,204,151,.45);pointer-events:none}
@@ -34,9 +34,10 @@
 .gxp-d{margin:8px 0 0;font:400 14px/1.5 "Euclid Circular A",Helvetica,Arial,sans-serif;color:#D9DCCF}
 .gxp-links{margin:12px 0 0;display:flex;flex-wrap:wrap;justify-content:center}
 .gxp-links[hidden],.gxp-links a[hidden]{display:none}
-.gxp-links a{position:relative;padding:6px 9px;color:#F2EDE0;font:400 11px/1.4 "Euclid Circular A",Helvetica,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:color .2s}
+.gxp-links a{position:relative;padding:6px 8px;color:#F2EDE0;font:400 11px/1.4 "Euclid Circular A",Helvetica,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:color .2s}
 .gxp-links a:hover{color:#E2CC97}
 .gxp-links a+a::before{content:"";position:absolute;left:-2px;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:#E2CC97;opacity:.7}
+.gxp-links a.gxp-first::before{display:none}
 .gxp-go{margin-top:12px;display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;min-height:44px;padding:13px 22px;border-radius:999px;background:#A82878;color:#fff;font:500 12px/1 "Euclid Circular A",Helvetica,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;transition:background .2s}
 .gxp-go:hover{background:#D03597}
 .gxp-x{position:absolute;top:12px;right:12px;z-index:3;width:34px;height:34px;border:0;border-radius:50%;background:rgba(242,237,224,.95);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
@@ -65,7 +66,8 @@
   var el=document.getElementById('gxpop'),last=null,live=0;
   [].forEach.call(el.querySelectorAll('.gxp-links a'),function(a){if(t>=Date.parse(a.getAttribute('data-until')+'Z'))a.hidden=true;else live++});
   if(!live)el.querySelector('.gxp-links').hidden=true;
-  var go=el.querySelector('.gxp-go');if(t>=Date.parse(go.getAttribute('data-after')+'Z')){go.href=go.getAttribute('data-href2');go.textContent=go.getAttribute('data-text2')} /* after Boxing Day the button points to New Year */
+  var vis=el.querySelector('.gxp-links a:not([hidden])');if(vis)vis.className='gxp-first'; /* no dot before the first link left */
+  var go=el.querySelector('.gxp-go');if(t>=Date.parse(go.getAttribute('data-after')+'Z')){go.href=go.getAttribute('data-href2');go.textContent=go.getAttribute('data-text2')} /* after Boxing Day the button books Harry’s (New Year’s Eve and New Year’s Day) */
   /* a few slow flakes over the photo */
   var fig=el.querySelector('.gxp-fig'),sn=document.createElement('div');sn.className='gxp-snow';sn.setAttribute('aria-hidden','true');
   for(var i=0;i<20;i++){var f=document.createElement('span'),z=2+Math.random()*3;
