@@ -18,7 +18,7 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="../assets/kit.css?v=8">
+<link rel="stylesheet" href="../assets/kit.css?v=9">
 </head>
 <body>
 <header class="site-hdr"><div class="in">
@@ -403,7 +403,9 @@ html body .gved .hero h1,html body .gved .intro.scr h1,html body .gved .intro h1
 .gved .nl .chk{grid-column:1/-1;display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.5;text-transform:none;letter-spacing:0}
 .gved .nl .chk input{margin-top:3px;width:18px;height:18px;accent-color:var(--magenta,#D03597)}
 .gved .nl .meta{margin-top:30px;display:grid;gap:6px;font-size:15px}
-.gved .nl .meta a{color:inherit}</style>
+.gved .nl .meta a{color:inherit}.gved .eyebrow{font-family:var(--sans);font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:400}
+.gved .nl .pane{padding-top:calc(var(--hdr,82px) + clamp(32px,4vw,56px))}
+</style>
 <section class="nl" id="enquire">
   <figure><img src="../gallivant-littlestone-beach/media/house-new.jpg" alt="Romney Bay House at Littlestone Beach"></figure>
   <div class="pane">
@@ -412,8 +414,8 @@ html body .gved .hero h1,html body .gved .intro.scr h1,html body .gved .intro h1
     <p class="intro rv">Be the first to hear about our pre-opening events and news as the restored Romney Bay House gets ready to open.</p>
     <!-- Developer: replace this form with the existing Contact Form 7 form (wpcf7-f10793), styled as below. -->
     <form class="rv" action="#" method="post" data-cf7="wpcf7-f10793" novalidate>
-      <div class="fld"><label for="f-first-name">First name *</label><input id="f-first-name" type="text" name="first-name" required autocomplete="given-name"></div><div class="fld"><label for="f-last-name">Last name *</label><input id="f-last-name" type="text" name="last-name" required autocomplete="family-name"></div><div class="fld full"><label for="f-email-address">Email address *</label><input id="f-email-address" type="email" name="email-address" required autocomplete="email"></div><div class="fld"><label for="f-phone">Mobile *</label><input id="f-phone" type="tel" name="phone" required autocomplete="tel"></div><label class="chk"><input type="checkbox" name="privacy" required><span>I have read and accept the <a href="https://thegallivant.co.uk/privacy-policy/" target="_blank" rel="noopener">privacy policy</a></span></label>
-      <div class="go"><button class="btn btn-m" type="submit">Become a Friend</button><p class="small">We’ll only use your details to reply to you. See our <a href="https://thegallivant.co.uk/privacy-policy/" target="_blank" rel="noopener">privacy policy</a>.</p></div>
+      <div class="fld"><label for="f-first-name">First name *</label><input id="f-first-name" type="text" name="first-name" required autocomplete="given-name"></div><div class="fld"><label for="f-last-name">Last name *</label><input id="f-last-name" type="text" name="last-name" required autocomplete="family-name"></div><div class="fld full"><label for="f-email-address">Email address *</label><input id="f-email-address" type="email" name="email-address" required autocomplete="email"></div><div class="fld"><label for="f-phone">Mobile *</label><input id="f-phone" type="tel" name="phone" required autocomplete="tel"></div><label class="chk"><input type="checkbox" name="privacy" required><span>I have read and accept the <a href="../privacy-policy/">privacy policy</a></span></label>
+      <div class="go"><button class="btn btn-m" type="submit">Become a Friend</button><p class="small">We’ll only use your details to reply to you. See our <a href="../privacy-policy/">privacy policy</a>.</p></div>
     </form>
     <div class="meta rv"><a href="https://www.instagram.com/gallivantlittlestone" target="_blank" rel="noopener">Watch the story unfold on Instagram</a><a href="../gallivant-littlestone-beach/">About Gallivant Littlestone Beach</a></div>
   </div>
@@ -492,11 +494,11 @@ var root=document.getElementById('gved');
     <div class="brand"><img src="https://bunny-wp-pullzone-fg2nucp9oh.b-cdn.net/wp-content/themes/gallivant/images/gallivant-logo.svg" alt="The Gallivant – Happiness is a place" width="178" height="64"><p><b style="font-weight:400;font-family:var(--display);font-size:22px;display:block;margin-bottom:6px">Happiness is a place™</b>A boutique hotel and French brasserie just behind the dunes at Camber Sands.</p></div>
     <div><h4>Visit</h4><ul><li>The Gallivant</li><li>New Lydd Road</li><li>Camber, East Sussex</li><li>TN31 7RB</li><li><a href="https://goo.gl/maps/DHwKNj2hXfh81L8S6" target="_blank" rel="noopener">Directions</a></li></ul></div>
     
-    <div><h4>About</h4><ul><li><a href="../about-us/">About us</a></li><li><a href="../gallery/">Gallery</a></li><li><a href="https://thegallivant.co.uk/the-happy-place/" target="_blank" rel="noopener">The Happy Place</a></li><li><a href="https://thegallivant.co.uk/press/" target="_blank" rel="noopener">In the press</a></li><li><a href="https://bunny-wp-pullzone-fg2nucp9oh.b-cdn.net/wp-content/uploads/2023/10/Impact-statement-20.10.23.pdf" target="_blank" rel="noopener">Sustainability</a></li><li><a href="https://thegallivant.co.uk/careers/" target="_blank" rel="noopener">Careers</a></li></ul></div>
+    <div><h4>About</h4><ul><li><a href="../about-us/">About us</a></li><li><a href="../gallery/">Gallery</a></li><li><a href="../the-happy-place/">The Happy Place</a></li><li><a href="../press/">In the press</a></li><li><a href="https://bunny-wp-pullzone-fg2nucp9oh.b-cdn.net/wp-content/uploads/2023/10/Impact-statement-20.10.23.pdf" target="_blank" rel="noopener">Sustainability</a></li><li><a href="../careers/">Careers</a></li></ul></div>
     <div><h4>Book</h4><ul><li><a href="https://app.mews.com/distributor/d855485b-6230-4be6-b8aa-ab3d012255ab" target="_blank" rel="noopener">Book a stay</a></li><li><a href="https://www.harryscambersands.co.uk/book-a-table" target="_blank" rel="noopener">Book a table at Harry’s</a></li><li><a href="https://thegallivant.mews-giftvoucher.com" target="_blank" rel="noopener">Gift cards</a></li><li><a href="tel:01797225057">01797 225 057</a></li></ul></div>
     <div><h4>Follow</h4><ul><li><a href="https://www.instagram.com/thegallivant" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.instagram.com/harryscambersands" target="_blank" rel="noopener">Harry’s on Instagram</a></li><li><a href="https://www.facebook.com/gallivanthotel" target="_blank" rel="noopener">Facebook</a></li><li><a href="#newsletter">Newsletter</a></li></ul></div>
   </div>
-  <div class="base"><span>© 2026 The Gallivant</span><span class="legal"><a href="https://thegallivant.co.uk/privacy-policy/" target="_blank" rel="noopener">Privacy</a><a href="https://thegallivant.co.uk/terms-and-conditions/" target="_blank" rel="noopener">Terms and conditions</a><a href="https://thegallivant.co.uk/faqs/" target="_blank" rel="noopener">FAQs</a></span><span>Test site – design preview</span></div>
+  <div class="base"><span>© 2026 The Gallivant</span><span class="legal"><a href="../privacy-policy/">Privacy</a><a href="../terms-and-conditions/">Terms and conditions</a><a href="https://thegallivant.co.uk/faqs/" target="_blank" rel="noopener">FAQs</a></span><span>Test site – design preview</span></div>
 </div></footer>
 <script src="../assets/site.js"></script>
 </body>
