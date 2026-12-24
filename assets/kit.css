@@ -281,7 +281,7 @@
 .gved .k-press>a p{transition:opacity .3s}
 .gved .k-press>a:hover p{opacity:.6}
 .gved .k-legal{max-width:760px;margin:0 auto}
-.gved .k-sec .k-legal h2{font-size:clamp(26px,2.6vw,36px);margin:clamp(34px,4vw,54px) 0 14px}
+html .gved .k-legal h2{font-size:clamp(26px,2.6vw,36px)!important;margin:clamp(34px,4vw,54px) 0 14px}
 .gved .k-sec .k-legal h3{font-size:clamp(20px,1.8vw,24px);margin:26px 0 10px}
 .gved .k-legal p,.gved .k-legal li{line-height:1.7;margin:0 0 12px}
 .gved .k-legal ul{padding-left:1.2em;margin:0 0 14px}
